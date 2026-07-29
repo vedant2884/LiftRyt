@@ -8,6 +8,8 @@ router = APIRouter(tags=["health"])
 
 
 @router.get("/health")
-async def health_check(db: AsyncSession = Depends(get_db)) -> dict[str, str]:
-    await db.execute(text("SELECT 1"))
-    return {"status": "ok", "service": "liftryt-api", "database": "connected"}
+async def health_check():
+    return {
+        "status": "ok",
+        "service": "liftryt-api"
+    }
