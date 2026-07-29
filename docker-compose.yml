@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gymist
+      POSTGRES_PASSWORD: gymist_dev_password
+      POSTGRES_DB: gymist
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gymist"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./apps/backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://gymist:gymist_dev_password@db:5432/gymist
+      ENV: development
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/backend/app:/app/app
+      - ./apps/backend/alembic:/app/alembic
+      - ./apps/backend/firebase-service-account.json:/app/firebase-service-account.json:ro
+      - backend_uploads:/app/uploads
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  pgdata:
+  backend_uploads:

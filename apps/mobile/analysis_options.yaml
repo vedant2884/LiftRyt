@@ -1,0 +1,18 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.gr.dart"
+    - "**/*.mocks.dart"
+
+linter:
+  rules:
+    # Riverpod codegen classes intentionally don't have doc comments on every
+    # public member; the annotation + generated provider name is the API.
+    public_member_api_docs: false
+    # A single-method repository interface is the whole point of the
+    # Repository Pattern (swap the implementation, mock it in tests) — this
+    # recurs by design every feature, not an accidental over-abstraction.
+    one_member_abstracts: false

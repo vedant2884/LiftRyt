@@ -1,0 +1,61 @@
+# ---- Secrets & environment ----
+.env
+.env.*
+!.env.example
+apps/backend/.env
+apps/backend/firebase-service-account*.json
+apps/mobile/android/app/google-services.json
+apps/mobile/ios/Runner/GoogleService-Info.plist
+apps/mobile/lib/firebase_options.dart
+
+# ---- Flutter / Dart ----
+apps/mobile/.dart_tool/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/.pub-cache/
+apps/mobile/.pub/
+apps/mobile/build/
+apps/mobile/**/build/
+apps/mobile/*.iml
+apps/mobile/**/*.g.dart
+apps/mobile/**/*.freezed.dart
+apps/mobile/**/*.gr.dart
+apps/mobile/**/*.mocks.dart
+
+# Flutter platform build artifacts we don't need to diff in review
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/ios/Pods/
+apps/mobile/ios/.symlinks/
+apps/mobile/ios/Flutter/Flutter.podspec
+
+# Release signing — never commit the keystore or its credentials
+apps/mobile/android/key.properties
+apps/mobile/android/*.jks
+apps/mobile/android/*.keystore
+
+# ---- Python / FastAPI ----
+apps/backend/uploads/
+apps/backend/__pycache__/
+apps/backend/**/__pycache__/
+apps/backend/*.pyc
+apps/backend/.venv/
+apps/backend/venv/
+apps/backend/*.egg-info/
+apps/backend/.pytest_cache/
+apps/backend/.ruff_cache/
+apps/backend/htmlcov/
+apps/backend/.coverage
+
+# ---- Docker ----
+docker-compose.override.yml
+
+# ---- Claude Code harness state (not project content) ----
+.claude/
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

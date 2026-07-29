@@ -1,0 +1,10 @@
+# Copy this file to `key.properties` (same folder, gitignored) and fill in
+# the real values after generating a keystore — see docs/DEPLOYMENT.md for
+# the exact `keytool` command. Never commit `key.properties` or the .jks
+# file it points at.
+storePassword=changeme
+keyPassword=changeme
+keyAlias=liftryt
+# Resolved relative to android/app/ (where this is read from) — if the
+# .jks lives next to this file in android/, keep the ../ prefix.
+storeFile=../liftryt-release.jks
